@@ -87,8 +87,27 @@ dns:
   fake-ip-filter:
     - RULE-SET,connectivity_check,real-ip
     - RULE-SET,private_domain,real-ip
-    - RULE-SET,cn_domain,real-ip
     - 'DOMAIN-REGEX,^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$,real-ip'
+
+    # Mirror the custom domain routes before cn_domain,DIRECT.
+    - DOMAIN-SUFFIX,sshawn9.com,fake-ip
+
+    - RULE-SET,openai_domain,fake-ip
+    - RULE-SET,gemini_domain,fake-ip
+    - RULE-SET,anthropic_domain,fake-ip
+    - RULE-SET,ai_domain,fake-ip
+    - RULE-SET,ai_chat_domain,fake-ip
+
+    - RULE-SET,github_domain,fake-ip
+    - RULE-SET,docker_domain,fake-ip
+    - RULE-SET,twitter_domain,fake-ip
+    - RULE-SET,youtube_domain,fake-ip
+    - RULE-SET,google_domain,fake-ip
+    - RULE-SET,telegram_domain,fake-ip
+    - RULE-SET,apple_domain,fake-ip
+    - RULE-SET,microsoft_domain,fake-ip
+
+    - RULE-SET,cn_domain,real-ip
     - MATCH,fake-ip
 
   cache-algorithm: arc
