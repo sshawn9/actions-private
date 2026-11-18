@@ -199,6 +199,8 @@ proxy-groups:
     <<: *common-select
   - name: Apple
     <<: *common-select
+  - name: Microsoft
+    <<: *common-select
 
 rule-anchor:
   ip: &ip       { type: http, interval: 86400, behavior: ipcidr, format: mrs, proxy: Proxy }
@@ -306,6 +308,10 @@ rule-providers:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"
     path: ./ruleset/apple_domain.mrs
+  microsoft_domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"
+    path: ./ruleset/microsoft_domain.mrs
   cn_domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
@@ -345,6 +351,7 @@ rules:
   - RULE-SET,google_domain,Google
   - RULE-SET,telegram_domain,Telegram
   - RULE-SET,apple_domain,Apple
+  - RULE-SET,microsoft_domain,Microsoft
 
   # Bypass China Traffic
   - RULE-SET,cn_domain,DIRECT
