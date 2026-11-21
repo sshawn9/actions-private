@@ -46,6 +46,24 @@ proxy-providers:
       additional-prefix: "one |"
 
 
+proxies:
+  - name: tokyo01-reality
+    type: vless
+    server: 43.165.186.95
+    port: 443
+    uuid: bee5534f-033b-401e-8a44-160b0d9d87f2
+    network: tcp
+    flow: xtls-rprx-vision
+    udp: true
+    packet-encoding: xudp
+    tls: true
+    servername: hello.sshawn9.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: qRa-H_SuqRY2c08_Se63jKHTp1tocT62MCgCYL0YuDA
+      short-id: f0c1df99df2867a7
+      support-x25519mlkem768: true
+
 mode: rule
 log-level: info # silent, error, warning, info, debug
 ipv6: true
