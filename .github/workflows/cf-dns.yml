@@ -8,15 +8,6 @@ on:
         required: false
         default: false
         type: boolean
-  pull_request:
-    paths:
-      - "cf-dns/**"
-      - ".github/workflows/cf-dns.yml"
-  push:
-    branches: [main]
-    paths:
-      - "cf-dns/**"
-      - ".github/workflows/cf-dns.yml"
 
 permissions:
   contents: read
