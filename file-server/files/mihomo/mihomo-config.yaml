@@ -22,7 +22,7 @@ proxy-providers:
   ktm:
     <<: *sub-provider-common
     path: ./proxy-providers/ktm.yaml
-    url: "https://jingpinktm.cc/api/v1/client/subscribe?token=41197248aff32b927ce20ec8618eee18"
+    url: "https://103.238.129.250:63888/api/v1/client/subscribe?token=41197248aff32b927ce20ec8618eee18"
     interval: 43200
     proxy: DIRECT
     override:
@@ -31,7 +31,7 @@ proxy-providers:
   fc:
     <<: *sub-provider-common
     path: ./proxy-providers/fc.yaml
-    url: "https://api-huacloud.dev/sub?target=clash&insert=true&emoji=true&udp=true&clash.doh=true&new_name=true&filename=Flower_Trojan.yaml&url=https%3A%2F%2Fapi.xmancdn.com%2Fosubscribe.php%3Ftoken2%3Dqdmnwmry-dc00465fcasgu7sw9orhyy"
+    url: "https://api-huacloud.dev/sub?target=clash&insert=true&emoji=true&udp=true&clash.doh=true&new_name=true&filename=Flower_SS.yaml&url=https%3A%2F%2Fapi.xmancdn.com%2Fosubscribe.php%3Ftoken2%3Dqdmnwmry-dc00465fcasgu7sw9orhyy%26sip002%3D1"
     proxy: DIRECT
     override:
       additional-prefix: "fc |"
@@ -39,7 +39,7 @@ proxy-providers:
   one:
     <<: *sub-provider-common
     path: ./proxy-providers/one.yaml
-    url: "https://sub1.smallstrawberry.com/api/v1/client/subscribe?token=d133994ffb2255365d1da23d0960525f"
+    url: "https://sub2.smallstrawberry.com/api/v1/client/subscribe?token=73555c3943c74fb68547cd6ec6e8f140"
     interval: 43200
     proxy: DIRECT
     override:
@@ -118,6 +118,7 @@ dns:
 
     - RULE-SET,github_domain,fake-ip
     - RULE-SET,docker_domain,fake-ip
+    - RULE-SET,nixos_domain,fake-ip
     - RULE-SET,twitter_domain,fake-ip
     - RULE-SET,youtube_domain,fake-ip
     - RULE-SET,google_domain,fake-ip
@@ -228,6 +229,8 @@ proxy-groups:
     <<: *common-select
   - name: Docker
     <<: *common-select
+  - name: NixOS
+    <<: *common-select
   - name: YouTube
     <<: *common-select
   - name: Twitter
@@ -321,6 +324,10 @@ rule-providers:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/docker.mrs"
     path: ./ruleset/docker_domain.mrs
+  nixos_domain:
+    <<: *domain
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nixos.mrs"
+    path: ./ruleset/nixos_domain.mrs
   twitter_domain:
     <<: *domain
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs"
@@ -383,6 +390,7 @@ rules:
   # Common Services
   - RULE-SET,github_domain,GitHub
   - RULE-SET,docker_domain,Docker
+  - RULE-SET,nixos_domain,NixOS
   - RULE-SET,twitter_domain,Twitter
   - RULE-SET,youtube_domain,YouTube
   - RULE-SET,google_domain,Google
